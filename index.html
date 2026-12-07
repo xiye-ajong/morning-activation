@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>為什麼剛起床全身僵硬、總是還沒開機？｜西也阿中・四全之道</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ice-cyan: #B9DCE3;
+    --ice-cyan-soft: #D7EAEF;
+    --celadon: #B7CCB4;
+    --ivory: #F6F3EC;
+    --oat: #DDD4C3;
+    --sand: #EAE0CE;
+    --cinnabar: #C85A44;
+    --ink: #1C1E21;
+    --ink-muted: #4A5056;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--ivory);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.25;
+    background-image: radial-gradient(rgba(28,30,33,0.06) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  /* Upper Menu Bar */
+  .top-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 60;
+    background: rgba(246, 243, 236, 0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(28, 30, 33, 0.08);
+  }
+
+  .brand-pill {
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--cinnabar);
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-menu {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tool-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 8px;
+    padding-left: 12px;
+    border-left: 1px solid rgba(28, 30, 33, 0.14);
+  }
+
+  .menu-btn {
+    background: transparent;
+    border: 1px solid rgba(28, 30, 33, 0.18);
+    color: var(--ink);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .menu-btn:hover, .menu-btn.active {
+    background: var(--ink);
+    color: var(--ivory);
+    border-color: var(--ink);
+  }
+
+  .menu-btn.accent-btn {
+    border-color: var(--cinnabar);
+    color: var(--cinnabar);
+    font-weight: 700;
+  }
+
+  .menu-btn.accent-btn:hover, .menu-btn.accent-btn.active {
+    background: var(--cinnabar);
+    color: var(--ivory);
+  }
+
+  /* Bottom-Left Navigation */
+  .bottom-left-nav {
+    position: fixed;
+    bottom: 24px;
+    left: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 60;
+    background: rgba(246, 243, 236, 0.94);
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(28, 30, 33, 0.18);
+    box-shadow: 0 4px 16px rgba(28, 30, 33, 0.06);
+  }
+
+  .nav-arrow {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    background: var(--ivory);
+    color: var(--ink);
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+  }
+
+  .nav-arrow:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--ivory);
+  }
+
+  .nav-arrow:disabled {
+    opacity: 0.28;
+    cursor: not-allowed;
+  }
+
+  .page-counter {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    min-width: 68px;
+    text-align: center;
+  }
+
+  .progress-bar {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    height: 3px;
+    background: var(--cinnabar);
+    z-index: 61;
+    transition: width 0.3s ease;
+  }
+
+  /* Speaker Notes Drawer */
+  .notes-drawer {
+    position: fixed;
+    top: 76px;
+    right: 24px;
+    width: min(420px, calc(100vw - 48px));
+    max-height: calc(100vh - 170px);
+    background: rgba(246, 243, 236, 0.97);
+    border: 1.5px solid var(--ink);
+    border-radius: 20px;
+    padding: 22px 24px;
+    z-index: 55;
+    box-shadow: 0 16px 40px rgba(28, 30, 33, 0.14);
+    overflow-y: auto;
+    transform: translateX(120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.25s ease;
+  }
+
+  .notes-drawer.open {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .notes-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(28, 30, 33, 0.12);
+  }
+
+  .notes-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--cinnabar);
+  }
+
+  .notes-close {
+    background: transparent;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: var(--ink-muted);
+    padding: 2px 8px;
+  }
+
+  .notes-content {
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  .notes-content p + p {
+    margin-top: 12px;
+  }
+
+  /* Slides */
+  .deck {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 92px 7vw 96px 7vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .bg-cyan {
+    background: linear-gradient(180deg, var(--ice-cyan) 0%, var(--ice-cyan-soft) 72%, var(--celadon) 100%);
+  }
+  .bg-ivory { background: var(--ivory); }
+  .bg-celadon-soft {
+    background: linear-gradient(135deg, var(--ivory) 0%, #EDF3EE 100%);
+  }
+
+  .tag-pill {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 6px 20px;
+    border-radius: 999px;
+    background: var(--ivory);
+    border: 1.5px solid var(--ink);
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--cinnabar);
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    line-height: 1.22;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+
+  h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2.1rem, 3.8vw, 3.2rem);
+    line-height: 1.28;
+    font-weight: 700;
+    margin-bottom: 28px;
+  }
+
+  .subtitle {
+    font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+    line-height: 1.6;
+    color: var(--ink-muted);
+    max-width: 860px;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    height: 100%;
+    max-height: 76vh;
+  }
+
+  .split-wide-img {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 44px;
+    align-items: center;
+    height: 100%;
+    max-height: 76vh;
+  }
+
+  .card-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .card-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .card-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .cink-card {
+    background: var(--ivory);
+    border: 1.5px solid rgba(28, 30, 33, 0.16);
+    border-radius: 22px;
+    padding: 30px 30px;
+    box-shadow: 0 8px 24px rgba(28, 30, 33, 0.04);
+  }
+
+  .cink-card.accent {
+    background: var(--ice-cyan-soft);
+    border-color: var(--ink);
+  }
+
+  .cink-card.warn {
+    background: #FDF5F2;
+    border-color: var(--cinnabar);
+  }
+
+  .card-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.4rem, 2.1vw, 1.9rem);
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--ink);
+  }
+
+  .accent-text { color: var(--cinnabar); }
+
+  .card-kpi {
+    font-size: clamp(1.2rem, 1.75vw, 1.55rem);
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+
+  .big-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .big-list li {
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    line-height: 1.48;
+    padding-left: 28px;
+    position: relative;
+  }
+
+  .big-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.58em;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--cinnabar);
+  }
+
+  .quote-box {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+    padding: 12px 16px;
+    background: var(--sand);
+    border-left: 4px solid var(--cinnabar);
+    border-radius: 0 12px 12px 0;
+    margin-bottom: 14px;
+  }
+
+  .img-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    max-height: 70vh;
+  }
+
+  .img-frame img {
+    max-width: 100%;
+    max-height: 68vh;
+    object-fit: contain;
+    border-radius: 18px;
+    border: 1.5px solid rgba(28, 30, 33, 0.16);
+    box-shadow: 0 12px 32px rgba(28, 30, 33, 0.08);
+    background: var(--ivory);
+  }
+
+  @media (max-width: 1024px) {
+    .section-menu { display: none; }
+    .tool-menu { border-left: none; padding-left: 0; margin-left: 0; }
+    .card-grid-4 { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 860px) {
+    .split, .split-wide-img, .card-grid-2, .card-grid-3, .card-grid-4 {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      overflow-y: auto;
+    }
+    .img-frame img { max-height: 36vh; }
+    .slide { padding: 80px 24px 92px 24px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Upper Menu -->
+  <header class="top-nav">
+    <a href="https://xiye-ajong.github.io/" class="brand-pill" style="text-decoration:none;">
+      <span class="brand-dot"></span>
+      <span>四全之道 · 總目錄</span>
+    </a>
+    <div class="nav-right">
+      <nav class="section-menu" id="sectionMenu">
+        <button class="menu-btn active" data-goto="0">封面</button>
+        <button class="menu-btn" data-goto="1">原則</button>
+        <button class="menu-btn" data-goto="2">入門四穴</button>
+        <button class="menu-btn" data-goto="4">進階總覽</button>
+        <button class="menu-btn" data-goto="5">Zone 1–3</button>
+      </nav>
+      <div class="tool-menu">
+        <button class="menu-btn accent-btn" id="notesBtn">講稿</button>
+        <button class="menu-btn" id="fsBtn">全螢幕</button>
+      </div>
+    </div>
+  </header>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Speaker Notes Drawer -->
+  <aside class="notes-drawer" id="notesDrawer" aria-label="演講講稿">
+    <div class="notes-header">
+      <span class="notes-title" id="notesTitle">第 01 頁講稿</span>
+      <button class="notes-close" id="notesClose" aria-label="關閉講稿">✕</button>
+    </div>
+    <div class="notes-content" id="notesContent"></div>
+  </aside>
+
+  <!-- Slides -->
+  <main class="deck" id="deck">
+
+    <!-- Slide 1 -->
+    <section class="slide bg-cyan active" data-note="早上起床覺得全身僵硬、反應慢半拍，需要花很久時間才能真正開機？這套源自《穴道解密三部曲》壓軸情境 50 的「晨起西也啟動功」，順應人體神經肌肉由上而下、從核心到遠端的啟動順序，透過 2 分鐘入門四穴微壓加上 2 至 3 分鐘伸展進階版，在卯時至辰時（05:00–09:00）為全身打開總開關。">
+      <span class="tag-pill">四全之道 · 晨起啟動</span>
+      <h1>為什麼剛起床全身僵硬、總是還沒開機？</h1>
+      <p class="subtitle">晨起西也啟動功 × 4 穴呼吸微壓 × Zone 1–3 動態動力鏈</p>
+      <p style="margin-top: 32px; font-family: 'Noto Serif TC', serif; font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 700; color: var(--ink); letter-spacing: 0.08em;">作者：西也阿中</p>
+      <p style="margin-top: 8px; font-family: 'Noto Serif TC', serif; font-size: clamp(0.95rem, 1.3vw, 1.15rem); font-weight: 500; color: var(--ink-muted); letter-spacing: 0.1em;">「靈魂、能量、內氣、菌叢」四全之道</p>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide bg-ivory" data-note="操作前先掌握三個共通原則：第一，練習前後各啜飲兩口至半杯溫水，以指腹輕貼皮膚，力道只到舒服微酸脹（3–4 分），絕不暴力痛按。第二，採用「5 秒吐氣微壓＋10 秒超慢釋放」節奏：鼻吸氣預備後，隨 5 秒自然鼻吐氣輕微貼靠微動；接著 3–4 秒輕吸氣維持原位＋6–7 秒細長鼻吐氣，合計 10 秒超慢歸零，重複 3 回。第三，剛猛然坐起頭暈時先靜坐 1 分鐘；若有劇痛、發燒、麻木無力或急性胸痛等紅旗症狀，請立即停止並就醫。">
+      <span class="tag-pill">黃金時辰 05:00–09:00</span>
+      <h2>共通微練習三原則</h2>
+      <div class="card-grid-3">
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">1.</span> 溫水與指腹輕貼</div>
+          <p class="card-kpi">練習前後啜飲溫水<br>力道 3–4 分微酸脹</p>
+        </div>
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">2.</span> 5 秒微壓 ＋ 10 秒釋放</div>
+          <p class="card-kpi">5 秒吐氣微動<br>10 秒超慢歸零 × 3 回</p>
+        </div>
+        <div class="cink-card warn">
+          <div class="card-title"><span class="accent-text">3.</span> 安全與防頭暈</div>
+          <p class="card-kpi">起床頭暈先靜坐 1 分鐘<br>遇紅旗症狀立即就醫</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide bg-celadon-soft" data-note="第一階入門版只需約 2 分鐘，零動作門檻即可打開神經開關。四個穴位嚴格依「由上而下、從核心到遠端」排列：GV9 至陽 → CV4 關元 → KI3 太谿 → KI1 湧泉，並配合清晨「深吸氣伸懶腰、慢吐氣沉肩膀」完成 3 個完整深呼吸。">
+      <span class="tag-pill">第一階 · 入門版（約 2 分鐘）</span>
+      <h2>由上而下，四穴開啟神經總開關</h2>
+      <div class="card-grid-4">
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">01</span> GV9 至陽</div>
+          <div class="quote-box">背部中軸</div>
+          <p class="card-kpi">打開胸廓<br>橫膈膜呼吸</p>
+        </div>
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">02</span> CV4 關元</div>
+          <div class="quote-box">下腹核心</div>
+          <p class="card-kpi">雙手搓熱輕捂<br>喚醒腹腔節律</p>
+        </div>
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">03</span> KI3 太谿</div>
+          <div class="quote-box">內踝凹陷</div>
+          <p class="card-kpi">坐床緣搭膝<br>傳導清醒張力</p>
+        </div>
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">04</span> KI1 湧泉</div>
+          <div class="quote-box">足底前 1/3</div>
+          <p class="card-kpi">雙腳落地紮根<br>完成開機</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide bg-ivory" data-note="實作細節特別強調防姿勢性頭暈：按壓太谿與湧泉時，請坐回床緣，將一腳輕搭在對側膝蓋上，保持上半身直立、不彎腰低頭，用大拇指指腹依 5 秒吐氣微壓＋10 秒超慢釋放依序操作，既安全又能把清醒的張力穩穩送到足底。">
+      <span class="tag-pill">第一階 · 姿勢要點</span>
+      <h2>不彎腰低頭，穩穩喚醒下肢</h2>
+      <div class="card-grid-2">
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">上半身</span> 胸廓 × 核心</div>
+          <p class="card-kpi">先伸展胸椎輕點 <strong>GV9 至陽</strong><br>再雙手搓熱輕捂 <strong>CV4 關元</strong></p>
+        </div>
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">下半身</span> 坐床緣搭膝</div>
+          <p class="card-kpi">單腳輕搭對側膝蓋、不彎腰<br>大拇指依序微壓 <strong>太谿 → 湧泉</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide bg-celadon-soft" data-note="入門版開關打開後，接著進入 2–3 分鐘的「伸展進階版」完整動態流程。核心原則是嚴格遵循 Zone 1 → Zone 2 → Zone 3：先神經、後肌肉；先近端核心、後遠端足底，把呼吸、骨盆核心、髖屈肌到足底推進力串成一條完整的動力鏈。">
+      <div class="split-wide-img">
+        <div>
+          <span class="tag-pill">第二階 · 伸展進階版（2–3 分鐘）</span>
+          <h2>先神經後肌肉，先核心後足底</h2>
+          <ul class="big-list">
+            <li><strong>Zone 1</strong>：橫膈膜呼吸 × 腰大肌 × 臀肌</li>
+            <li><strong>Zone 2</strong>：髖屈肌 × 股四頭肌開展</li>
+            <li><strong>Zone 3</strong>：小腿 × 足底落地推進</li>
+          </ul>
+        </div>
+        <div class="img-frame">
+          <img src="images/chenqi_qidong_gong.jpg?v=1" alt="晨起西也啟動功伸展進階版 Zone 1–3 動態動力鏈">
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide bg-ivory" data-note="Zone 1 分為兩步：先做橫膈膜呼吸（Belly Breathing），躺姿或坐姿雙手輕放肚臍兩側，鼻吸氣讓腹部自然鼓起、肩膀胸口放鬆、嘴慢吐氣 5–10 次，將神經系統從睡眠僵硬防禦切換至穩定模式。接著輕揉肚臍斜上方與肋骨下緣交界處的 ST23 太乙、ST24 滑肉門喚醒腰大肌，再揉按耳後乳突下緣 TE17 翳風或鎖骨下方外側 ST13 氣戶（臀肌啟動點），最後做 5 下輕度臀橋（Glute Bridge），確保站立時由核心與臀部主導、避免下背代償。">
+      <span class="tag-pill">Zone 1 · 近端核心啟動</span>
+      <h2>橫膈膜呼吸 × 腰大肌與臀肌</h2>
+      <div class="card-grid-2">
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">1.</span> Belly Breathing</div>
+          <p class="card-kpi">雙手放肚臍兩側、肩胸放鬆<br>鼻吸腹鼓、嘴慢吐 <strong>5–10 次</strong></p>
+        </div>
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">2.</span> Psoas &amp; Glutes</div>
+          <p class="card-kpi">輕揉 <strong>ST23 太乙、ST24 滑肉門</strong><br>揉 <strong>TE17 翳風 / ST13 氣戶</strong> ＋ <strong>5 下臀橋</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide bg-celadon-soft" data-note="Zone 2 針對睡眠時長時間處於屈曲狀態的髖關節與大腿前側。沿大腿前側上方至骨盆邊緣輕揉 ST31 髀關與大腿前側中段的 ST32 伏兔數秒，接著站起來做輕柔跨步或股四頭肌動態伸展，打開髖前側張力。">
+      <span class="tag-pill">Zone 2 · 中段動力傳導</span>
+      <h2>髖屈肌與股四頭肌開展</h2>
+      <div class="card-grid-2">
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">點位喚醒</span> 髀關 × 伏兔</div>
+          <p class="card-kpi">沿骨盆邊緣至大腿前側中段<br>輕揉 <strong>ST31 髀關、ST32 伏兔</strong> 數秒</p>
+        </div>
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">動態伸展</span> 打開屈曲髖關節</div>
+          <p class="card-kpi">站姿輕柔跨步<br>搭配股四頭肌動態伸展</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide bg-cyan" data-note="最後來到 Zone 3 小腿與足底落地：輕揉小腿肚正中的 BL57 承山與阿基里斯腱兩側，再赤腳在地板上做腳趾抓地與墊腳尖（提踵）10 次，喚醒足底本體感覺與推進力，完整串聯全身動力鏈，神清氣爽展開一天。">
+      <span class="tag-pill">Zone 3 · 遠端足底落地</span>
+      <h2>喚醒小腿與足底推進力</h2>
+      <div class="card-grid-2">
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">點位放鬆</span> 承山 × 阿基里斯腱</div>
+          <p class="card-kpi">輕揉小腿肚正中 <strong>BL57 承山</strong><br>以及阿基里斯腱兩側</p>
+        </div>
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">落地串聯</span> 赤腳 10 次</div>
+          <p class="card-kpi">腳趾抓地 ＋ 墊腳尖（提踵）<br>喚醒足底本體感覺，完成全身開機</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom-Left Navigation -->
+  <div class="bottom-left-nav">
+    <button class="nav-arrow" id="prevBtn" aria-label="上一頁">←</button>
+    <span class="page-counter" id="pageCounter">01 / 08</span>
+    <button class="nav-arrow" id="nextBtn" aria-label="下一頁">→</button>
+  </div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const pageCounter = document.getElementById('pageCounter');
+  const progressBar = document.getElementById('progressBar');
+  const menuBtns = Array.from(document.querySelectorAll('.menu-btn[data-goto]'));
+  const fsBtn = document.getElementById('fsBtn');
+  const notesBtn = document.getElementById('notesBtn');
+  const notesDrawer = document.getElementById('notesDrawer');
+  const notesClose = document.getElementById('notesClose');
+  const notesTitle = document.getElementById('notesTitle');
+  const notesContent = document.getElementById('notesContent');
+
+  let current = 0;
+  const total = slides.length;
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+
+    const curStr = String(current + 1).padStart(2, '0');
+    const totStr = String(total).padStart(2, '0');
+    pageCounter.textContent = `${curStr} / ${totStr}`;
+    progressBar.style.width = `${((current + 1) / total) * 100}%`;
+
+    notesTitle.textContent = `第 ${curStr} 頁講稿`;
+    notesContent.innerHTML = `<p>${slides[current].dataset.note || ''}</p>`;
+
+    let activeSection = 0;
+    menuBtns.forEach(btn => {
+      const target = Number(btn.dataset.goto);
+      if (current >= target) activeSection = target;
+    });
+    menuBtns.forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.goto) === activeSection);
+    });
+  }
+
+  function go(idx) {
+    current = Math.max(0, Math.min(total - 1, idx));
+    render();
+  }
+
+  function toggleNotes() {
+    const isOpen = notesDrawer.classList.toggle('open');
+    notesBtn.classList.toggle('active', isOpen);
+  }
+
+  function toggleFullscreen() {
+    const docEl = document.documentElement;
+    const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (req) {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        req.call(docEl).catch(() => toggleZenMode());
+      } else {
+        exit?.call(document);
+      }
+    } else {
+      toggleZenMode();
+    }
+  }
+
+  function toggleZenMode() {
+    const zen = document.body.classList.toggle('zen-mode');
+    fsBtn.textContent = zen ? '恢復選單' : '全螢幕';
+    document.querySelector('.brand-pill').style.display = zen ? 'none' : 'flex';
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    fsBtn.textContent = document.fullscreenElement ? '退出全螢幕' : '全螢幕';
+  });
+  document.addEventListener('webkitfullscreenchange', () => {
+    fsBtn.textContent = document.webkitFullscreenElement ? '退出全螢幕' : '全螢幕';
+  });
+
+  prevBtn.addEventListener('click', () => go(current - 1));
+  nextBtn.addEventListener('click', () => go(current + 1));
+  notesBtn.addEventListener('click', toggleNotes);
+  notesClose.addEventListener('click', toggleNotes);
+  fsBtn.addEventListener('click', toggleFullscreen);
+
+  menuBtns.forEach(btn => {
+    btn.addEventListener('click', () => go(Number(btn.dataset.goto)));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      go(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      go(current - 1);
+    } else if (e.key.toLowerCase() === 'n') {
+      toggleNotes();
+    } else if (e.key.toLowerCase() === 'f') {
+      toggleFullscreen();
+    }
+  });
+
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (diff < -50) go(current + 1);
+    if (diff > 50) go(current - 1);
+  }, { passive: true });
+
+  render();
+</script>
+</body>
+</html>
